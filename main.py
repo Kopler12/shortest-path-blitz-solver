@@ -13,8 +13,11 @@ INF = 1 << 62
 
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    # The grader mounts the case at /input and takes answers from
+    # /output; under the local process driver the same mounts are
+    # handed over through these environment variables instead.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     name = os.listdir(in_dir)[0]
     case_id = name[:-3] if name.endswith(".in") else os.path.splitext(name)[0]
 
