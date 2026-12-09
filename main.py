@@ -80,6 +80,7 @@ def main():
         heap = [(0, s)]
         push = heappush_local
         pop = heappop_local
+        # Once every target is settled, quit early — combing the rest of the graph would only burn time.
         while heap and remaining:
             du, u = pop(heap)
             if seen[u] != token or du != dist[u]:
